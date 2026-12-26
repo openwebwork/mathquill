@@ -34,6 +34,16 @@ suite('text() output', function () {
 
 	// FIXME: For WeBWorK text output is extremely important. So much more of this is needed.
 
+	test('Greek auto commands keep primes attached and separate following letters', function () {
+		mq.config({ autoCommands: 'theta' });
+		mq.typedText("theta'");
+		assert.equal(mq.text(), "theta'");
+		mq.empty();
+
+		mq.typedText('thetax');
+		assert.equal(mq.text(), 'theta x');
+	});
+
 	test('degrees typed with no spaces', function () {
 		mq.typedText('0degC');
 		assert.equal(mq.text(), '0\u00B0C', '0 degrees Celsius');

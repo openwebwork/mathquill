@@ -541,6 +541,8 @@ export class Variable extends Symbol {
 		if (text.startsWith('\\')) {
 			if (text.startsWith('\\operatorname{')) text = text.slice(14, text.length);
 			else text = text.slice(1, text.length);
+			if (text.endsWith(' ') && this.right instanceof VanillaSymbol && this.right.ctrlSeq === "'")
+				text = text.slice(0, -1);
 		} else if (text.endsWith(' ') || text.endsWith('}')) {
 			text = text.slice(0, -1);
 			if (!(this.right instanceof Bracket || this.right instanceof Fraction || this.right instanceof SupSub))
